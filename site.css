@@ -170,6 +170,10 @@ details[open] p { animation: fade-up .34s }
 #start .split { grid-template-columns: .94fr 1.06fr }
 #start .primary { display: inline-flex; margin-top: 38px }
 #start .meta { padding-left: 6px }
+.launcher { display: inline-flex; align-items: center; gap: 9px; margin-top: 14px; padding: 11px 6px; color: var(--signal); font-size: 15px; line-height: 1.45; text-wrap: balance }
+.launcher svg { width: 18px; height: 18px; transform: rotate(90deg) }
+.launcher span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #c5f2db70 }
+.launcher:hover span, .launcher:focus-visible span { text-decoration-color: currentColor }
 footer.bar { padding-block: 36px; color: var(--quiet); font-size: 12px }
 footer a { gap: 12px; font: inherit }
 footer a svg { transform: rotate(-90deg); width: 16px }
