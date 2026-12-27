@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060d0e">
+  <title>Midnight Frequency — кооперативний хорор для 1–5 гравців</title>
+  <meta name="description" content="Знайдіть докази, визначте привида й проведіть обряд вигнання. Три локації, 35 привидів, голосовий зв’язок та спільна гра за кодом лобі. Завантажити для Windows.">
+  <meta property="og:title" content="Midnight Frequency">
+  <meta property="og:description" content="Кооперативний хорор для 1–5 гравців. Хто відповідає на вашій частоті?">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./favicon.ico">
+  <link rel="preload" as="image" href="./night.webp">
+  <link rel="preload" as="image" href="./logo.webp">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./languages.js"></script>
+  <script defer src="./site.js"></script>
+  <meta property="og:url" content="https://beetair.github.io/midnight-frequency/">
+  <meta property="og:image" content="https://beetair.github.io/midnight-frequency/preview.jpg">
+  <meta property="og:image:alt" content="Midnight Frequency">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://beetair.github.io/midnight-frequency/">
+</head>
+<body>
+  <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4 10.1 2.7v8.5H1zm10.5-1.5L23 .9v10.3H11.5zM1 12.6h9.1v8.6L1 19.9zm10.5 0H23V23l-11.5-1.6z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.4v17.2L21 12Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="radio" viewBox="0 0 24 24"><path d="M9 7V2m-2 5h10v15H7zm3 3h4m-4 3h4m-4 5h1m2 0h1"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-8 14-8 14 0m-1-15a3.3 3.3 0 0 1 0 6.5m2 3q5 1 5 5.5"/></symbol>
+    <symbol id="rite" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 2 6 18L2.5 9h19L6 20Z"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M13.5 2 5 14h6l-.5 8L19 10h-6Z"/></symbol>
+  </svg>
+  <a class="skip" href="#about" data-t="skip">До опису гри</a>
+  <header class="header">
+    <div class="bar">
+      <a href="#home" class="brand" aria-label="Midnight Frequency">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="word">Midnight<span>Frequency</span></span>
+      </a>
+      <nav id="nav" data-label="nav" aria-label="Навігація">
+        <a href="#about" data-t="about">Про гру</a>
+        <a href="#locations" data-t="locations">Локації</a>
+        <a href="#gallery" data-t="gallery">Галерея</a>
+        <a href="#start" data-t="start">Як почати</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="sound" aria-pressed="false" data-label="sound" aria-label="Звук атмосфери">
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="sound-state" data-t="off">Звук вимк.</span>
+        </button>
+        <div class="languages">
+          <button class="locale" aria-expanded="false" aria-controls="options" data-label="language" aria-label="Мова">
+            <svg><use href="#globe"/></svg><span>UA</span><svg><use href="#chev"/></svg>
+          </button>
+          <div class="options" id="options" hidden>
+            <button lang="uk" data-lang="uk" aria-pressed="true">Українська</button>
+            <button lang="en" data-lang="en" aria-pressed="false">English</button>
+            <button lang="ru" data-lang="ru" aria-pressed="false">Русский</button>
+          </div>
+        </div>
+        <button class="burger" aria-expanded="false" aria-controls="nav" data-label="nav" aria-label="Навігація"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="hero" aria-label="Midnight Frequency">
+      <div class="scene" aria-hidden="true">
+        <img src="./night.webp" alt="" width="1860" height="846" fetchpriority="high" class="active">
+        <img src="./lodge.webp" alt="" width="1860" height="846" fetchpriority="low">
+        <img src="./station.webp" alt="" width="1860" height="846" fetchpriority="low">
+        <canvas id="rain"></canvas>
+      </div>
+      <div class="hero-body">
+        <h1><img src="./logo.webp" width="1536" height="1024" alt="Midnight Frequency" fetchpriority="high"></h1>
+        <p class="intro"><span data-t="pitch">Кооперативний хорор для 1–5 гравців.</span>
+          <span data-t="hook">Зберіть докази, визначте привида й виженіть його.</span></p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/beetair/midnight-frequency/releases/download/build-20261227/MidnightFrequency-Windows.zip" download="MidnightFrequency-Windows.zip">
+            <svg><use href="#windows"/></svg><span data-t="download">Завантажити гру</span>
+          </a>
+          <button type="button" class="btn trailer"><svg><use href="#play"/></svg><span data-t="trailer">Дивитися трейлер</span></button>
+        </div>
+        <p class="meta">Windows x64 <b>·</b> ZIP <b>·</b> <span data-t="size">795 МБ</span></p>
+      </div>
+      <div class="console">
+        <div class="frequency">
+          <span class="led"></span><span class="mhz">98.6 MHz</span>
+          <div class="dial">
+            <div class="scale"></div><i></i>
+            <input type="range" min="0" max="2" step="1" value="0" aria-label="Частота локації" data-label="frequency" aria-valuetext="Hollow Creek, 98.6 MHz">
+          </div>
+        </div>
+        <a href="#about" class="scroll" data-label="skip" aria-label="До опису гри"><svg><use href="#chev"/></svg><svg><use href="#chev"/></svg></a>
+        <div class="station">
+          <span class="station-name" aria-live="polite">Hollow Creek</span>
+          <button class="circle prev" data-label="prevMap" aria-label="Попередня локація"><svg><use href="#arrow"/></svg></button>
+          <button class="circle next" data-label="nextMap" aria-label="Наступна локація"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section wrap">
+      <div class="eyebrow" data-t="about">Про гру</div>
+      <div class="split reveal">
+        <div class="text">
+          <h2 data-t="who">Хто там, на іншому кінці?</h2>
+          <p data-t="story">За вікном промайнула тінь. Напарник клянеться, що стоїть поруч. Ви питаєте в радіоприймач, хто ще в будинку. Крізь тріск лунає відповідь.</p>
+          <div class="mechanics">
+            <details name="feature" open>
+              <summary><svg><use href="#radio"/></svg><span data-t="listen">Знайдіть три докази</span></summary>
+              <p data-t="listenBody">Поставте блокнот, стежте за температурою, шукайте вогник у нічному режимі камери. У кожного з 35 привидів своя комбінація ознак. Що вважати доказом, вирішуєте ви.</p>
+            </details>
+            <details name="feature">
+              <summary><svg><use href="#people"/></svg><span data-t="team">Тримайте зв’язок</span></summary>
+              <p data-t="teamBody">Чим далі напарник, тим тихіше чути його голос. Розділилися? Затисніть кнопку рації. Коли в ефірі лишається тільки шипіння, час шукати схованку.</p>
+            </details>
+            <details name="feature">
+              <summary><svg><use href="#rite"/></svg><span data-t="ritual">Проведіть обряд</span></summary>
+              <p data-t="ritualBody">Накресліть крейдою знак привида, розставте й запаліть свічки. Хтось має стати всередину з печаткою. Або заберіть команду й повертайтеся з половиною винагороди за правильну відповідь.</p>
+            </details>
+          </div>
+        </div>
+        <figure class="monitor">
+          <img loading="lazy" src="./detector.webp" alt="" width="1280" height="720">
+          <figcaption><span class="led"></span><span class="tape">REC &nbsp; 01</span><span>MF &nbsp; / &nbsp; CAM</span></figcaption>
+          <button class="expand circle" data-label="zoom" aria-label="Відкрити кадр"><svg><use href="#expand"/></svg></button>
+        </figure>
+      </div>
+    </section>
+
+    <section id="locations" class="section wrap">
+      <div class="eyebrow" data-t="locations">Локації</div>
+      <h2 data-t="where">Три адреси в ефірі</h2>
+      <div class="maps reveal">
+        <button class="map">
+          <img loading="lazy" src="./creek.webp" width="1920" height="1080" alt="">
+          <span class="index">01 <i></i> 98.6 MHz</span>
+          <strong>Hollow Creek</strong>
+          <span data-t="creekText">У будинку на тихій вулиці горить ґанковий ліхтар. На другому поверсі хтось ходить.</span>
+          <span class="see"><span data-t="explore">Оглянути локацію</span><svg><use href="#arrow"/></svg></span>
+        </button>
+        <button class="map">
+          <img loading="lazy" src="./lodgefront.webp" width="1920" height="1080" alt="">
+          <span class="index">02 <i></i> 102.4 MHz</span>
+          <strong>Black Pine Lodge</strong>
+          <span data-t="lodgeText">Крізь розбиті шибки лісового пансіонату свище вітер. Старі мостини видають кожен крок.</span>
+          <span class="see"><span data-t="explore">Оглянути локацію</span><svg><use href="#arrow"/></svg></span>
+        </button>
+        <button class="map">
+          <img loading="lazy" src="./stationfront.webp" width="1920" height="1080" alt="">
+          <span class="index">03 <i></i> 106.3 MHz</span>
+          <strong>Briar Point</strong>
+          <span data-t="briarText">На покинутій радіостанції світиться «ON AIR». Зі студії чути голос, хоча за пультом нікого.</span>
+          <span class="see"><span data-t="explore">Оглянути локацію</span><svg><use href="#arrow"/></svg></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="gallery" class="section wrap">
+      <div class="eyebrow" data-t="gallery">Галерея</div>
+      <div class="row">
+        <h2 data-t="screens">Кадри з гри</h2>
+        <div class="pager">
+          <span class="count"></span>
+          <button class="circle prev" data-label="prev" aria-label="Попередній кадр"><svg><use href="#arrow"/></svg></button>
+          <button class="circle next" data-label="next" aria-label="Наступний кадр"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="photos reveal">
+        <button class="still" data-label="zoom" aria-label="Відкрити кадр">
+          <img src="./team.webp" alt="" width="1920" height="1080" loading="lazy">
+          <span class="expand circle"><svg><use href="#expand"/></svg></span>
+        </button>
+        <div class="thumbnails"></div>
+      </div>
+      <p class="caption" aria-live="polite"></p>
+    </section>
+
+    <section id="start" class="section">
+      <div class="wrap split reveal">
+        <div class="text">
+          <div class="eyebrow" data-t="start">Як почати</div>
+          <h2 data-t="ready">Виходьте на зв’язок</h2>
+          <a class="btn primary" href="https://github.com/beetair/midnight-frequency/releases/download/build-20261227/MidnightFrequency-Windows.zip" download="MidnightFrequency-Windows.zip">
+            <svg><use href="#windows"/></svg><span data-t="download">Завантажити гру</span>
+          </a>
+          <p class="meta">Windows x64 <b>·</b> ZIP <b>·</b> <span data-t="size">795 МБ</span></p>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary data-t="setup">Як запустити гру?</summary>
+            <p data-t="setupBody">Завантажте ZIP і розпакуйте весь архів в одну папку. Запустіть MidnightFrequency.exe з цієї папки. Для гри не потрібно встановлювати Unity.</p>
+          </details>
+          <details>
+            <summary data-t="friends">Як зіграти з друзями?</summary>
+            <p data-t="friendsBody">Завантажте однакову версію. На комп’ютері в лобі виберіть гру через інтернет, створіть кімнату й надішліть код друзям. Ще четверо гравців можуть ввести код через «Приєднатися за кодом».</p>
+          </details>
+          <details>
+            <summary data-t="alone">Чи можна грати соло?</summary>
+            <p data-t="aloneBody">Так. Вирушайте на будь-яку з трьох локацій самостійно. Для першого виїзду радимо Hollow Creek на складності «Аматор».</p>
+          </details>
+          <details>
+            <summary data-t="voices">Як змінити мову та озвучення?</summary>
+            <p data-t="voicesBody">У грі відкрийте Settings → Profile. Language змінює інтерфейс, а Voice language — голоси. Обидва налаштування підтримують українську, англійську та російську.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bar">
+    <span>© Midnight Frequency</span>
+    <a href="#home"><span data-t="top">Нагору</span><svg><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog class="cinema" aria-label="Midnight Frequency">
+    <div class="dialog-bar">
+      <span class="viewer-title"></span>
+      <button class="circle exit" data-label="close" aria-label="Закрити"><svg><use href="#close"/></svg></button>
+    </div>
+    <video controls playsinline preload="none" poster="./rainwindow.webp" src="./trailer.mp4" hidden></video>
+    <div class="viewer" hidden>
+      <img alt="">
+      <div class="row">
+        <span class="viewer-caption" aria-live="polite"></span>
+        <div class="pager">
+          <span class="count"></span>
+          <button class="circle prev" aria-label="Попередній кадр" data-label="prev"><svg><use href="#arrow"/></svg></button>
+          <button class="circle next" aria-label="Наступний кадр" data-label="next"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <audio id="ambience" loop preload="none" src="./rain.mp3"></audio>
+  <audio id="tune" preload="none" src="./tune.wav"></audio>
+</body>
+</html>
